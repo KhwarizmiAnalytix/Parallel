@@ -351,6 +351,26 @@ class SetupCliTests(unittest.TestCase):
         self.assertEqual(error.exception.code, 2)
         run.assert_not_called()
 
+    def test_bazel_ci_backends_and_linkage_reach_bazel(self):
+        for backend in ("openmp", "tbb"):
+            for shared in ("ON", "OFF"):
+                with (
+                    self.subTest(backend=backend, shared=shared),
+                    patch.object(cli.shutil, "which", return_value="bazel"),
+                    patch.object(cli.subprocess, "run") as run,
+                ):
+                    self.assertEqual(cli.dispatch_bazel([
+                        "build", "--compiler=default", "--compilation-mode=fastbuild",
+                        f"--backend={backend}", f"--shared={shared}",
+                        "--target=//:Parallel", "--target=//Testing/...",
+                    ]), 0)
+                command = run.call_args.args[0]
+                self.assertIn(f"--define=parallel_backend={backend}", command)
+                self.assertIn(
+                    "--define=build_shared_libs=" + str(shared == "ON").lower(), command
+                )
+                self.assertEqual(command[-3:], ["--", "//:Parallel", "//Testing/..."])
+
 
 if __name__ == "__main__":
     unittest.main()

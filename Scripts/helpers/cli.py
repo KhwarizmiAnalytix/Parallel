@@ -58,6 +58,7 @@ def argument_parser(bazel: bool = False) -> argparse.ArgumentParser:
             parser.add_argument("--backend", choices=("native", "loguru", "glog", "spdlog"), type=str.lower, help="Logging backend")
         if project == "Parallel":
             parser.add_argument("--backend", choices=("sequential", "stdthread", "openmp", "tbb"), help="Parallel backend")
+            parser.add_argument("--shared", type=boolean, help="Build shared libraries (on/off)")
         return parser
     parser.add_argument("--source-dir", help="Project or installed-package consumer source directory")
     parser.add_argument("--build-dir", help="Build directory; relative paths use the invoking directory")
@@ -341,6 +342,8 @@ def dispatch_bazel(arguments, root=None, force=False) -> Optional[int]:
     if options.output_root:
         prefix.append("--output_user_root=" + str(Path(options.output_root).resolve()))
     settings = []
+    if getattr(options, "shared", None) is not None:
+        settings.append("--define=build_shared_libs=" + str(options.shared == "ON").lower())
     mode = options.compilation_mode or ("dbg" if "debug" in tokens else "opt" if "release" in tokens else None)
     if mode:
         settings.extend(["-c", mode])

@@ -59,12 +59,12 @@ jobs:
             os: ubuntu-latest
             build_type: Release
             compiler: gcc
-            extra_cmake_flags: "--static"
+            extra_cmake_flags: "--shared=OFF"
           - name: windows-static-release
             os: windows-latest
             build_type: Release
             compiler: ""
-            extra_cmake_flags: "--static"
+            extra_cmake_flags: "--shared=OFF"
 
     steps:
       - name: Checkout
@@ -477,8 +477,8 @@ jobs:
         shell: bash
         run: |
           args=(--compiler=default --compilation-mode=${{ matrix.mode }})
-          [[ "${{ matrix.backend }}" != "std" ]] && args+=(backend.${{ matrix.backend }})
-          [[ "${{ matrix.shared }}" == "true" ]] && args+=(shared)
+          [[ "${{ matrix.backend }}" != "std" ]] && args+=(--backend=${{ matrix.backend }})
+          [[ "${{ matrix.shared }}" == "true" ]] && args+=(--shared=ON)
           args+=(--target=//:Parallel --target=//Testing/...)
           python3 "${{ github.workspace }}/Scripts/setup_bazel.py" build "${args[@]}"
 
@@ -486,7 +486,7 @@ jobs:
         shell: bash
         run: |
           args=(--compiler=default --compilation-mode=${{ matrix.mode }} --test-output=errors)
-          [[ "${{ matrix.backend }}" != "std" ]] && args+=(backend.${{ matrix.backend }})
-          [[ "${{ matrix.shared }}" == "true" ]] && args+=(shared)
+          [[ "${{ matrix.backend }}" != "std" ]] && args+=(--backend=${{ matrix.backend }})
+          [[ "${{ matrix.shared }}" == "true" ]] && args+=(--shared=ON)
           args+=(--target=//Testing/...)
           python3 "${{ github.workspace }}/Scripts/setup_bazel.py" test "${args[@]}"
