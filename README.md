@@ -3,7 +3,7 @@
 [![CI](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/ci.yml/badge.svg)](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/ci.yml)
 [![Coverage](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/coverage.yml/badge.svg)](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/coverage.yml)
 [![codecov](https://codecov.io/gh/KhwarizmiAnalytix/Parallel/branch/main/graph/badge.svg)](https://codecov.io/gh/KhwarizmiAnalytix/Parallel)
-[![License: GPL v3 / Commercial](https://img.shields.io/badge/license-GPL--3.0--or--later%20%2F%20commercial-blue.svg)](LICENSE)
+[![License: noncommercial or commercial](https://img.shields.io/badge/license-noncommercial%20%2F%20commercial-blue.svg)](LICENSE)
 
 **C++ parallel execution library**: map-reduce, task queues, thread pools, and pluggable **SMP backends** — **std::thread**, **OpenMP**, or **Intel TBB**.
 
@@ -85,7 +85,7 @@ All backends expose the same public API; backend selection is a build-time confi
 
 **Compile-time decisions** (not runtime branching):
 - Which backend is active (`std`, `openmp`, `tbb`)
-- C++ standard (11–23; default 20)
+- C++ standard (20 or 23; default 20)
 - Exceptions enabled or disabled (Parallel doesn't add exception handling, only respects it)
 
 ---
@@ -312,7 +312,7 @@ See [`Cmake/parallel_backend.cmake`](Cmake/parallel_backend.cmake) for how flags
 
 | CMake variable | Default | Notes |
 |----------------|---------|-------|
-| `PARALLEL_CXX_STANDARD` | 20 | `17`, `20`, `23` |
+| `PARALLEL_CXX_STANDARD` | 20 | `20`, `23` |
 | `PARALLEL_SANITIZER_TYPE` | address | if sanitizer ON |
 | `PARALLEL_LINKER_CHOICE` | default | linker |
 | `PARALLEL_CACHE_BACKEND` | none | compiler cache |
@@ -444,3 +444,14 @@ Bazel CI uses the same action style and the options listed by
 ```sh
 python Scripts/setup_bazel.py build.test --target //Testing/... --compiler default --test-output errors
 ```
+
+## License
+
+<!-- license:begin (managed by lint-tool license) -->
+Dual licensed:
+
+- **Free for noncommercial use**, including research, study and academic work, under [PolyForm-Noncommercial-1.0.0](LICENSE).
+- **Commercial use requires a commercial licence** from XSigma: <licensing@xsigma.co.uk>.
+
+Third-party material keeps its own licence.
+<!-- license:end -->

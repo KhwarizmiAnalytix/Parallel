@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 XSigma
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 OR LicenseRef-Commercial
+
 # =============================================================================
 # Parallel —
 # CMakeLists.txt
@@ -109,10 +112,10 @@ set_property(CACHE PARALLEL_CACHE_BACKEND PROPERTY STRINGS none ccache sccache b
 mark_as_advanced(PARALLEL_CACHE_BACKEND)
 
 # C++ standard — applied to every TU in this module via CMAKE_CXX_STANDARD.
-set(PARALLEL_CXX_STANDARD "20" CACHE STRING "C++ standard for Parallel. Options: 17 20 23")
-set_property(CACHE PARALLEL_CXX_STANDARD PROPERTY STRINGS 17 20 23)
-if(NOT PARALLEL_CXX_STANDARD MATCHES "^(17|20|23)$")
-  message(FATAL_ERROR "PARALLEL_CXX_STANDARD must be one of: 17 20 23")
+set(PARALLEL_CXX_STANDARD "20" CACHE STRING "C++ standard for Parallel. Options: 20 23")
+set_property(CACHE PARALLEL_CXX_STANDARD PROPERTY STRINGS 20 23)
+if(NOT PARALLEL_CXX_STANDARD MATCHES "^(20|23)$")
+  message(FATAL_ERROR "PARALLEL_CXX_STANDARD must be one of: 20 23")
 endif()
 
 # --- Section 2: PARALLEL_ENABLE_* → PARALLEL_HAS_* compile definitions --- All ENABLE flags come

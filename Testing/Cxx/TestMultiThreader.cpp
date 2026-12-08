@@ -1,8 +1,7 @@
+// SPDX-FileCopyrightText: Copyright (c) 2025-2026 XSigma
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 OR LicenseRef-Commercial
+
 /*
- * XSigma: High-Performance Computational Library
- *
- * SPDX-License-Identifier: GPL-3.0-or-later OR Commercial
- *
  * Comprehensive test suite for multi_threader functionality
  * Tests thread creation, execution, synchronization, and thread management
  */

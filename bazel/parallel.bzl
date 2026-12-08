@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 XSigma
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 OR LicenseRef-Commercial
+
 load("@bazel_skylib//lib:selects.bzl", "selects")
 load("@parallel_openmp//:config.bzl", "OPENMP_COPTS", "OPENMP_LINKOPTS")
 

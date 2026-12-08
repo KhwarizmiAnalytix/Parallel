@@ -1,0 +1,3 @@
+# Derived from VTK's vtkMultiThreader.
+[mixed]
+"include/tools/multi_threader.h" = "BSD-3-Clause"

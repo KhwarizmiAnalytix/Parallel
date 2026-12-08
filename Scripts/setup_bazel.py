@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 XSigma
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 OR LicenseRef-Commercial
+
 """Parallel Bazel Build Configuration Script.
 
 Design follows KhwarizmiAnalytix/XSigma's Scripts/setup_bazel.py (dotted-token
@@ -194,7 +197,7 @@ class ParallelBazelConfiguration:
 
             if arg_lower in ["debug", "release", "relwithdebinfo"]:
                 self.build_type = arg_lower
-            elif arg_lower in ["cxx17", "cxx20", "cxx23"]:
+            elif arg_lower in ["cxx20", "cxx23"]:
                 self.cxx_standard = arg_lower
             elif arg_lower.startswith("parallel."):
                 backend = arg_lower.split(".", 1)[1]
@@ -837,7 +840,7 @@ def print_help() -> None:
     print("\nCompiler (via --repo_env=CC=/CXX=; default: Clang):")
     print("  clang | gcc | clang-15 | gcc-13 | ...")
     print("\nC++ Standard:")
-    print("  cxx17 | cxx20 (default, from .bazelrc) | cxx23")
+    print("  cxx20 (default, from .bazelrc) | cxx23")
     print("\nSMP backend (mirrors CMake PARALLEL_BACKEND; default std):")
     print("  parallel.std | parallel.openmp | parallel.tbb")
     print("  --parallel.std | --parallel.openmp | --parallel.tbb  (same, long form)")

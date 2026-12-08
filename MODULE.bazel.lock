@@ -82,6 +82,40 @@
   },
   "selectedYankedVersions": {},
   "moduleExtensions": {
+    "//bazel:vendor_deps.bzl%vendor_deps": {
+      "general": {
+        "bzlTransitiveDigest": "fyPhT7E0H5k0k6HyqD2a/HOpHHiJsqQNrZNFqC+L+Qc=",
+        "usagesDigest": "ixrwoOgha2hHS7UGmioGfEwcRVee/TVj5VG+BFx+64k=",
+        "recordedFileInputs": {
+          "@@//bazel/parallel.bzl": "1af0867111e2e047ae99502f255cfe8a50ab12175f42a1f2bfeb0cfedfe6ee14"
+        },
+        "recordedDirentsInputs": {},
+        "envVariables": {},
+        "generatedRepoSpecs": {
+          "com_google_googletest": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:local.bzl",
+            "ruleClassName": "local_repository",
+            "attributes": {
+              "path": "/Users/toufikbellaj/dev/Parallel/ThirdParty/googletest"
+            }
+          },
+          "com_google_benchmark": {
+            "bzlFile": "@@bazel_tools//tools/build_defs/repo:local.bzl",
+            "ruleClassName": "local_repository",
+            "attributes": {
+              "path": "/Users/toufikbellaj/dev/Parallel/ThirdParty/benchmark"
+            }
+          }
+        },
+        "recordedRepoMappingEntries": [
+          [
+            "",
+            "bazel_tools",
+            "bazel_tools"
+          ]
+        ]
+      }
+    },
     "@@apple_support~//crosstool:setup.bzl%apple_cc_configure_extension": {
       "general": {
         "bzlTransitiveDigest": "PjIds3feoYE8SGbbIq2SFTZy3zmxeO2tQevJZNDo7iY=",
