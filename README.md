@@ -1,9 +1,14 @@
 # Parallel
 
-[![CI](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/ci.yml/badge.svg)](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/ci.yml)
-[![Coverage](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/coverage.yml/badge.svg)](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/coverage.yml)
-[![codecov](https://codecov.io/gh/KhwarizmiAnalytix/Parallel/branch/main/graph/badge.svg)](https://codecov.io/gh/KhwarizmiAnalytix/Parallel)
+[![CI](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/ci.yml)
+[![Toolchains](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/toolchains.yml/badge.svg?branch=main)](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/toolchains.yml)
+[![Sanitizers](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/sanitizers.yml/badge.svg?branch=main)](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/sanitizers.yml)
+[![Coverage](https://codecov.io/gh/KhwarizmiAnalytix/Parallel/branch/main/graph/badge.svg)](https://app.codecov.io/gh/KhwarizmiAnalytix/Parallel)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)](CMakeLists.txt)
+[![Platforms: Linux, macOS, Windows](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg)](https://github.com/KhwarizmiAnalytix/Parallel/actions/workflows/ci.yml)
 [![License: noncommercial or commercial](https://img.shields.io/badge/license-noncommercial%20%2F%20commercial-blue.svg)](LICENSE)
+
+[Quick start](#quick-start-third-party-integration) · [Examples](Examples) · [Issues](https://github.com/KhwarizmiAnalytix/Parallel/issues)
 
 **C++ parallel execution library**: map-reduce, task queues, thread pools, and pluggable **SMP backends** — **std::thread**, **OpenMP**, or **Intel TBB**.
 
@@ -343,7 +348,7 @@ Thread API macros (`PARALLEL_HAS_PTHREADS` / `PARALLEL_HAS_WIN32_THREADS`) are s
 
 ## CI
 
-[`.github/workflows/`](../../.github/workflows/): `ci.yml` — a `cmake` job covering Debug **and** Release on every
+[`.github/workflows/`](.github/workflows/): `ci.yml` — a `cmake` job covering Debug **and** Release on every
 platform (gcc + clang on Linux, AppleClang on macOS, MSVC on Windows; 8 jobs), a `cmake-backends` job covering the
 OpenMP and TBB backends across all three platforms and both build types (12 jobs, each asserting via
 `CMakeCache.txt` that the backend was actually enabled rather than silently falling back to `std`), and a Bazel
@@ -362,7 +367,7 @@ gcovr --root . --exclude '.*/ThirdParty/.*' --exclude '.*/Testing/.*' --exclude 
 
 ### Linting
 
-[`lintrunner`](https://github.com/suo/lint-runner) (config: [`.lintrunner.toml`](.lintrunner.toml)) is
+[`lintrunner`](https://github.com/suo/lintrunner) (config: [`.lintrunner.toml`](.lintrunner.toml)) is
 the single entry point for every lint in this repo — clang-format, clang-tidy, codespell, cmake-format,
 cmakelint, GitHub Actions validation (`actionlint`), Bazel `WORKSPACE`/`.bzl` checks, trailing
 whitespace/tabs/final-newline, quoted-vs-angle-bracket third-party includes, and `ruff` for `Scripts/`:
@@ -397,7 +402,7 @@ that turns it on, not just CI.
 
 ## Bazel flags
 
-Starlark: [`bazel/parallel.bzl`](../../bazel/parallel.bzl). `config_setting` names live in [`bazel/BUILD.bazel`](../../bazel/BUILD.bazel).
+Starlark: [`bazel/parallel.bzl`](bazel/parallel.bzl). `config_setting` names live in [`bazel/BUILD.bazel`](bazel/BUILD.bazel).
 
 ### SMP backends (CMake `PARALLEL_BACKEND` parity)
 
@@ -444,6 +449,12 @@ Bazel CI uses the same action style and the options listed by
 ```sh
 python Scripts/setup_bazel.py build.test --target //Testing/... --compiler default --test-output errors
 ```
+
+## Related projects
+
+- [Graph](https://github.com/KhwarizmiAnalytix/Graph): dependency graphs and parallel execution
+- [Vectorization](https://github.com/KhwarizmiAnalytix/Vectorization): vectorized expressions on CPU and GPU
+- [ParallelCommunicator](https://github.com/KhwarizmiAnalytix/ParallelCommunicator): communication between processes
 
 ## License
 
